@@ -137,7 +137,7 @@ small { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09
 .papers strong { color: #191919 }
 .papers .venue { margin: 4px 0 0 }
 .paper-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px }
-.paper-links img { display: block; width: 160px; height: auto; filter: none }
+.paper-links img { display: block; height: auto; filter: none }
 .paper-links a:hover { opacity: .85 }
 .paper-links a:not(:first-child) { border: 1px solid #ccc; border-radius: 4px; padding: 0 7px; font: 600 12px/20px Arial,sans-serif }
 @media(max-width: 410px) {
@@ -190,3 +190,27 @@ time:not(:empty)::before { content: " / "; white-space: pre }
   .entry h3 span { white-space: nowrap }
 }
 @media(prefers-reduced-motion: reduce) { figure img { transition: none } }
+
+.intro p span { display: block }
+.entry a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
+.bio h2 a { max-width: 100% }
+.author, .papers details strong { text-decoration: underline; text-underline-offset: 3px }
+.resources { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 16px }
+.resources img { display: block }
+.resources .repo, .paper-links .repo, .dataset {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 9px;
+  font: 600 12px/21px Arial,sans-serif; border-radius: 4px;
+  color: #252632; border: 1px solid #d5d6db; background: #fff;
+}
+#open-source h3 { font-size: 20px; margin: 0 }
+#open-source h3 span { font-size: 15px; color: #525463; margin-left: 9px; font-weight: 400; letter-spacing: 0 }
+#open-source p { margin: 6px 0 }
+#selected-publications > p { margin-top: 20px }
+.heart { color: #a74c60 }
+@media(max-width: 620px) {
+  #open-source h3 span { display: block; margin: 6px 0; line-height: 1.45 }
+  .bio h2 { font-size: clamp(20px, 5.8vw, 23px) }
+  .bio h2 a { gap: 9px; text-wrap: balance }
+  .bio h2 svg { width: 26px; height: 26px }
+  .resources, .paper-links { gap: 8px }
+}
