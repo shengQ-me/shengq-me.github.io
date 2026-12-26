@@ -14,12 +14,11 @@ a:hover, nav [aria-current] { text-decoration: underline; text-underline-offset:
 header, nav { display: flex; align-items: center }
 header {
   width: min(1024px, 91%);
-  margin: auto auto 0;
-  margin-top: 0;
+  margin: 0 auto;
   min-height: 68px;
   justify-content: space-between;
 }
-header > a { font-size: 24px; font-weight: 700; letter-spacing: -.7px }
+header > a { font-size: 27px; font-weight: 700; letter-spacing: -1.5px; white-space: nowrap }
 nav { gap: clamp(12px, 3vw, 28px); font-size: 16px }
 main { width: min(720px, 89%); margin: 52px auto auto }
 h1, h2, h3 { line-height: 1.25; letter-spacing: -.035em }
@@ -34,7 +33,6 @@ h3 { font-size: 23px; margin: 0 0 12px }
   header > a { font-size: 20px }
 }
 
-header > a { font-size: 27px; letter-spacing: -1.5px }
 header > a:hover { text-decoration: none }
 header i { font: italic bold 1.13em Georgia,serif }
 .front {
@@ -69,7 +67,7 @@ small { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09
 }
 
 .bio { --ink: #5361a0; margin-bottom: 44px }
-.bio h1 { font-size: clamp(37px, 5vw, 46px); letter-spacing: -.05em; margin-bottom: 30px }
+.bio h1, .papers h1 { font-size: clamp(37px, 5vw, 46px); letter-spacing: -.05em; margin-bottom: 30px }
 .bio em { position: relative; font: italic 1.08em Georgia,serif }
 .bio svg { width: 30px; height: 30px; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 .bio em svg { position: absolute; width: 114%; height: auto; left: -4%; bottom: -4px; stroke-width: 3 }
@@ -78,8 +76,8 @@ small { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09
 .bio strong { color: #191919 }
 .bio section { margin-top: 36px; padding-top: 28px; border-top: 1px solid #ddd; scroll-margin-top: 16px }
 .bio h2 { margin: 0 0 20px; font-size: 27px }
-.bio h2 a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none }
-.bio h2 a::after { content: '#'; font-size: 18px; color: var(--ink); opacity: 0 }
+.bio h2 a { position: relative; display: inline-flex; align-items: center; gap: 12px; text-decoration: none }
+.bio h2 a::after { position: absolute; margin-left: 100%; padding-left: 6px; content: '#'; font-size: 18px; color: var(--ink); opacity: 0 }
 .bio h2 a:is(:hover,:focus-visible)::after, .bio section:target h2 a::after { opacity: 1 }
 .bio ul { padding-left: 23px; margin: 0 }
 .bio li { padding-left: 5px; color: #494949; margin: 11px 0 }
@@ -92,9 +90,9 @@ small { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09
 .entry h3 span { font-size: 17px; font-weight: 500; border-left: 1px solid #bbb; margin-left: 6px; padding-left: 10px }
 .entry > span { font-size: 14px; color: #646464; font-variant-numeric: tabular-nums }
 .entry p { grid-column: 1/-1; margin: 0 }
-.bio .more { display: inline-block; margin-top: 36px; font-weight: 600 }
+.bio .more { display: inline-block; margin-top: 28px; font-size: 15px }
 @media(max-width: 620px) {
-  .bio { margin-top: 28px; font-size: 16px }
+  .bio, .papers { margin-top: 28px; font-size: 16px }
   .bio h2 { font-size: 23px }
   .entry { grid-template-columns: 1fr }
   .entry h3 { font-size: 18px }
@@ -102,7 +100,6 @@ small { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09
 }
 
 /* A single pen stroke after the Q. */
-header > a { white-space: nowrap }
 .signature {
   width: 1.34em;
   vertical-align: -.26em;
@@ -142,7 +139,7 @@ header > a { white-space: nowrap }
 .paper-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px }
 .paper-links img { display: block; width: 160px; height: auto; filter: none }
 .paper-links a:hover { opacity: .85 }
-.paper-links a:last-child { border: 1px solid #ccc; border-radius: 4px; padding: 0 7px; font: 600 12px/20px Arial,sans-serif }
+.paper-links a:not(:first-child) { border: 1px solid #ccc; border-radius: 4px; padding: 0 7px; font: 600 12px/20px Arial,sans-serif }
 @media(max-width: 410px) {
   header { width: 95% }
   nav { font-size: 13px; gap: 8px }
@@ -169,3 +166,27 @@ header > a { white-space: nowrap }
 @media(max-width: 370px) {
   .selected-heading h2 { font-size: 21px }
 }
+
+:focus-visible { outline: 2px solid #5361a0; outline-offset: 4px }
+nav a { padding-block: 9px }
+.intro p, .papers h2 { text-wrap: balance }
+.bio p, .bio li, .synopsis { text-wrap: pretty }
+.bio h2 svg { flex: none }
+time:not(:empty)::before { content: " / "; white-space: pre }
+.paper-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 28px }
+.paper-heading h1 { margin: 0 }
+.paper-heading img { display: block }
+.papers .venue { font-size: 15px; color: #626262 }
+.papers .synopsis { margin: 18px 0; line-height: 1.7 }
+.papers article::before { color: #5361a0 }
+.paper-links { flex-wrap: wrap }
+#selected-publications > p { font-size: 15px; color: var(--ink) }
+@media(max-width: 620px) {
+  .bio h2 a::after { display: none }
+  .bio section { margin-top: 30px; padding-top: 24px }
+  .papers article { padding: 20px 0 }
+  .papers article::before { display: none }
+  .intro p { margin-inline: auto; max-width: 290px }
+  .entry h3 span { white-space: nowrap }
+}
+@media(prefers-reduced-motion: reduce) { figure img { transition: none } }
