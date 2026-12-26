@@ -5,17 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>shengQ · Guosheng Gao</title>
 <meta name="description" content="Guosheng Gao, AI undergraduate at Shanghai Jiao Tong University. Research interests include test-time adaptation, long-context reasoning and real-world AI systems.">
+<link rel="preload" as="image" href="sky.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body class="home">
 <div class="sky" aria-hidden="true">
-  <svg class="flock" viewBox="0 0 320 108" fill="currentColor">
-    <path transform="translate(98 45) rotate(-12)" d="M0 0Q14-2 23 9Q31 1 46 1Q33 4 26 12L24 14L20 13Q14 4 0 0"/>
-    <path transform="translate(183 23) rotate(7) scale(.75)" d="M0 0Q11 2 21 11Q30-1 45-4Q32 1 24 14L22 16L19 14Q12 5 0 0"/>
-    <path transform="translate(33 80) rotate(-19) scale(.55)" d="M0 0Q12-3 21 6Q34 0 44 3Q31 4 23 10L20 10Q13 2 0 0"/>
-    <path transform="translate(248 46) rotate(-9) scale(.44)" d="M0 0Q13-2 23 9Q31 1 46 1Q33 4 25 13L21 13Q14 4 0 0"/>
-    <path transform="translate(154 76) rotate(12) scale(.38)" d="M0 0Q11 2 21 11Q30-1 45-4Q32 1 24 14L22 16L19 14Q12 5 0 0"/>
+  <div class="clouds"></div>
+  <svg class="flock" viewBox="0 0 340 130" fill="currentColor">
+    <g transform="translate(52 90) rotate(-16) scale(0.52)" style="--delay:-3s; --period:5.54s">
+      <g class="bird"><path class="wing" d="M0 0 Q-9-12-24-11 Q-13-9-2 3 L0 4Z"/>
+      <path class="wing right" d="M0 0 Q9-12 24-11 Q13-9 2 3 L0 4Z"/>
+      <path d="M-3 0Q0-3 3 0L1 5H-1Z"/></g>
+    </g>
+    <g transform="translate(119 62) rotate(-10) scale(1)" style="--delay:-1s; --period:6.5s">
+      <g class="bird"><path class="wing" d="M0 0 Q-9-12-24-11 Q-13-9-2 3 L0 4Z"/>
+      <path class="wing right" d="M0 0 Q9-12 24-11 Q13-9 2 3 L0 4Z"/>
+      <path d="M-3 0Q0-3 3 0L1 5H-1Z"/></g>
+    </g>
+    <g transform="translate(182 90) rotate(10) scale(0.43)" style="--delay:-5s; --period:5.36s">
+      <g class="bird"><path class="wing" d="M0 0 Q-9-12-24-11 Q-13-9-2 3 L0 4Z"/>
+      <path class="wing right" d="M0 0 Q9-12 24-11 Q13-9 2 3 L0 4Z"/>
+      <path d="M-3 0Q0-3 3 0L1 5H-1Z"/></g>
+    </g>
+    <g transform="translate(216 36) rotate(12) scale(0.78)" style="--delay:-7s; --period:6.0600000000000005s">
+      <g class="bird"><path class="wing" d="M0 0 Q-9-12-24-11 Q-13-9-2 3 L0 4Z"/>
+      <path class="wing right" d="M0 0 Q9-12 24-11 Q13-9 2 3 L0 4Z"/>
+      <path d="M-3 0Q0-3 3 0L1 5H-1Z"/></g>
+    </g>
+    <g transform="translate(283 60) rotate(-8) scale(0.56)" style="--delay:-4s; --period:5.62s">
+      <g class="bird"><path class="wing" d="M0 0 Q-9-12-24-11 Q-13-9-2 3 L0 4Z"/>
+      <path class="wing right" d="M0 0 Q9-12 24-11 Q13-9 2 3 L0 4Z"/>
+      <path d="M-3 0Q0-3 3 0L1 5H-1Z"/></g>
+    </g>
   </svg>
 </div>
 <header id="top"><a href="index.html" aria-current="page">sheng<i>Q</i><svg class="signature" aria-hidden="true" viewBox="0 0 40 26"><path d="M1 23 Q9 25 22 17 C18 14 12 7 16 5 Q20 3 23 10 C25 1 34 0 32 7 Q31 12 22 17 Q26 20 38 14"/></svg></a><nav aria-label="Main"><a href="about.html">About</a><a href="publications.html">Publications</a><a href="https://github.com/shengQ-me">GitHub ↗</a></nav></header>
@@ -24,9 +46,6 @@
   <h1>Guosheng Gao<span>.</span></h1>
   <p>Undergraduate Student in Artificial Intelligence <span>Shanghai Jiao Tong University</span></p>
   <a href="about.html">More about me →</a>
-</div>
-<div class="portrait">
-  <figure><img src="photo1.jpg" width="450" height="449" alt="An illustrated figure facing the sky"><figcaption>Shanghai<time></time></figcaption></figure>
   <div class="social" role="group" aria-label="Profiles and contact">
     <a href="https://scholar.google.com/citations?user=3GfPKfgAAAAJ&amp;hl=zh-TW" aria-label="Google Scholar" title="Google Scholar"><img src="mortarboard-fill.svg" width="22" height="22" alt=""></a>
     <a href="https://github.com/shengQ-me" aria-label="GitHub" title="GitHub"><img src="github.svg" width="22" height="22" alt=""></a>
@@ -36,6 +55,9 @@
   </div>
 </div>
 </main>
-<script src="script.js?v=10"></script>
-<footer>© 2026 <a href="./">shengQ</a></footer>
+<script defer src="script.js?v=11"></script>
+<footer><span>Shanghai<time></time></span>
+<button class="motion" type="button" aria-label="Pause sky animation" title="Pause sky animation" hidden>
+<svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg>
+</button></footer>
 </body></html>

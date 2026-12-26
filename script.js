@@ -7,3 +7,17 @@ function updateTime() {
 }
 updateTime();
 setInterval(updateTime, 10000);
+
+const control = document.querySelector('.motion');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+function setMotion(paused) {
+  document.body.classList.toggle('paused', paused);
+  document.body.classList.toggle('playing', !paused);
+  control.title = (paused ? 'Play' : 'Pause') + ' sky animation';
+  control.setAttribute('aria-label', control.title);
+  control.querySelector('path').setAttribute('d', paused ? 'M4 2L14 8L4 14Z' : 'M4 2h3v12H4zm5 0h3v12H9z');
+}
+control.hidden = false;
+setMotion(reduced.matches);
+reduced.addEventListener('change', () => setMotion(reduced.matches));
+control.onclick = () => setMotion(document.body.classList.contains('playing'));

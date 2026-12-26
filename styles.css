@@ -35,20 +35,12 @@ h3 { font-size: 23px; margin: 0 0 12px }
 
 header > a:hover { text-decoration: none }
 header i { font: italic bold 1.13em Georgia,serif }
-.front {
-  width: min(870px, 89%); margin: auto; padding: 48px 0;
-  display: grid; grid-template-columns: 1fr clamp(220px, 29vw, 266px);
-  gap: clamp(36px, 7vw, 100px); align-items: center;
-}
+.front { width: min(1024px, 88%); margin: auto; padding: 58px 0 }
 .intro h1 { margin: 16px 0; font: 500 clamp(48px,6.5vw,77px)/1.1 Georgia,serif; letter-spacing: -.065em }
 .intro h1 span { color: #999 }
 .intro p { max-width: 440px; margin-bottom: 24px; font-size: 18px }
-.intro a { font-size: 15px; border-bottom: 1px solid; padding-bottom: 4px }
-.intro a:hover { text-decoration: none; color: #666 }
-figure { margin: 0; background: white; padding: 10px; box-shadow: 0 4px 20px #0001,0 0 0 1px #0001; transform: rotate(3deg) }
-figure img { width: 100%; height: auto; display: block; filter: none; transition: filter .4s }
-@media (hover: hover) { figure img:hover { filter: grayscale(1) } }
-figcaption { margin: 10px 0 1px; text-align: center; font: 12px monospace }
+.intro > a { font-size: 15px; border-bottom: 1px solid; padding-bottom: 4px }
+.intro > a:hover { text-decoration: none; color: #666 }
 small { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09em; color: #595959 }
 .social { display: flex; justify-content: center; margin-top: 22px; gap: clamp(0px, .6vw, 9px) }
 .social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50% }
@@ -57,9 +49,7 @@ small { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09
 .social a:is(:hover,:focus-visible) img { opacity: 1 }
 @media(max-width: 740px) {
   header > a { font-size: 22px }
-  .front { display: flex; flex-direction: column-reverse; gap: 22px; text-align: center; padding: 28px 0 }
-  figure { width: clamp(160px, 24vh, 210px); margin: auto; padding: 7px }
-  figcaption { font-size: 11px; margin: 7px 0 0 }
+  .front { text-align: center; padding: 28px 0 }
   .social { margin-top: 15px }
   .intro h1 { margin: 10px 0 14px; font-size: clamp(38px, 10vw, 56px) }
   .intro p { font-size: 16px; margin-bottom: 16px }
@@ -187,7 +177,6 @@ time:not(:empty)::before { content: " / "; white-space: pre }
   .intro p { margin-inline: auto; max-width: 340px }
   .entry h3 span { white-space: nowrap }
 }
-@media(prefers-reduced-motion: reduce) { figure img { transition: none } }
 
 .intro p span { display: block }
 .entry a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px }
@@ -260,30 +249,78 @@ time:not(:empty)::before { content: " / "; white-space: pre }
   .papers .synopsis { margin: 14px 0 }
 }
 
-/* The sky belongs only to the landing page. */
-.home { position: relative; isolation: isolate; color: #172639; background: #edf6fb }
-.sky {
-  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-  background: radial-gradient(ellipse at 18% 42%, #fff9, transparent 63%),
-    linear-gradient(174deg, #acd3f0 0%, #d6ecfb 35%, #eef7fc 65%, #fffaf4 100%);
+/* Full-bleed sky, with a separate layer for moving clouds. */
+.home {
+  position: relative; isolation: isolate; color: #18293e;
+  background: #ecf5fe; min-height: max(530px,100svh);
 }
-.sky::before, .sky::after {
+.sky { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none }
+.sky::before {
   content: ""; position: absolute; inset: 0;
-  background: url("cirrus.svg") left bottom / 100% 64% no-repeat;
+  background: url("sky.png") 69% 75% / cover no-repeat;
 }
-.sky::after { transform: rotate(180deg); opacity: .58; top: -14%; bottom: 41% }
-.flock { position: absolute; left: 41%; top: 15%; width: clamp(215px, 24vw, 380px); color: #385670 }
-.home .intro p, .home .intro p span { color: #36495b }
-.home .intro h1 span { color: #6786a0 }
-.home footer { color: #526475 }
+.clouds {
+  position: absolute; inset: -18% -17% 42%; opacity: .52;
+  background: url("cirrus.svg") center / 100% 100% no-repeat;
+  animation: breeze 48s ease-in-out infinite alternate;
+}
+.flock {
+  position: absolute; width: min(34%, 480px); left: 48%; top: 17%;
+  overflow: visible; color: #30496c; opacity: .86;
+  animation: glide 24s ease-in-out infinite alternate;
+}
+.bird { animation: soar 8s ease-in-out var(--delay) infinite alternate }
+.wing { animation: beat var(--period) ease-in-out var(--delay) infinite }
+.wing.right { animation-name: right-beat }
+@keyframes breeze { from { transform: translateX(-9%) } to { transform: translateX(11%) } }
+@keyframes glide { from { transform: translate(7%, 6%) } to { transform: translate(-29%, -12%) } }
+@keyframes soar { from { transform: translateY(-5px) rotate(-6deg) } to { transform: translateY(7px) rotate(9deg) } }
+@keyframes beat {
+  0%, 32%, 63%, 100% { transform: rotate(4deg) }
+  39%, 54% { transform: rotate(14deg) }
+  46%, 60% { transform: rotate(-34deg) }
+}
+.home .intro p, .home .intro p span { color: #30425a }
+.home .intro h1 span { color: #6381a4 }
+.home .social { justify-content: flex-start; margin-left: -10px }
 .home .social a:is(:hover,:focus-visible) { background: #ffffffb0 }
-@media(max-width:740px) {
-  .flock { width: 36%; left: 2%; top: 13% }
-  .sky::before, .sky::after { background-size: 165% 51% }
+.home footer { display: flex; align-items: center; gap: 10px; width: min(1024px, 88%); margin: 0 auto; color: #213651; font: 13px monospace }
+.motion { background: #ffffff70; color: inherit; border: none; border-radius: 50%; width: 36px; height: 36px; cursor: pointer }
+.motion svg { vertical-align: middle }
+.motion:hover { background: #fff }
+.home.paused .sky * { animation-play-state: paused }
+@media (prefers-reduced-motion:reduce) {
+  .home:not(.playing) .sky * { animation-play-state: paused }
 }
-@media(max-width:740px) and (max-height:760px) {
-  .flock { width: 28%; top: 11%; left: 1% }
+@media(max-width:740px), (max-aspect-ratio: 1/1) {
+  .home { min-height: max(625px,100svh) }
+  .sky::before {
+    top: 33%; background-position: 90% bottom;
+    mask-image: linear-gradient(transparent, black 36%);
+  }
+  .home .front { text-align: center; margin: 0 auto; padding: clamp(24px, 7svh, 100px) 0 0 }
+  .home .intro p { margin: 0 auto 20px }
+  .home .intro h1 { font-size: clamp(39px,10vw,67px) }
+  .home .social { justify-content: center; margin: 14px 0 0 }
+  .flock { width: min(56%, 320px); top: 55%; left: 26% }
+  .clouds { inset: -6% -25% 36% }
+  .home footer { margin-top: auto; padding-bottom: 14px; flex-direction: column-reverse; align-items: flex-start; gap: 6px; font-size: 11px }
+  .home footer span { padding: 3px 7px; background: #eff8ffe0; border-radius: 6px }
 }
-@media(min-width:741px) and (max-height:570px) {
-  .flock { top: 13%; left: 30%; width: 185px }
+@keyframes right-beat {
+  0%, 32%, 63%, 100% { transform: rotate(-4deg) }
+  39%, 54% { transform: rotate(-14deg) }
+  46%, 60% { transform: rotate(34deg) }
+}
+@media(max-width: 740px) and (max-height: 700px) {
+  .home .front { padding-top: 14px }
+  .flock { top: 54%; width: 48% }
+}
+@media(min-aspect-ratio: 2/1) and (min-width:741px) {
+  .flock { width: 26%; top: 14%; left: 49% }
+  .sky::before { background-position: 70% 64% }
+}
+@media(min-width: 741px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 5/4) {
+  .sky::before { background-position: 76% center }
+  .intro h1 { font-size: 5.9vw }
 }
