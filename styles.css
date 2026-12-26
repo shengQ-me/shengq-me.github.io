@@ -203,7 +203,9 @@ time:not(:empty)::before { content: " / "; white-space: pre }
   color: #252632; border: 1px solid #d5d6db; background: #fff;
 }
 #open-source h3 { font-size: 20px; margin: 0 }
-#open-source h3 span { font-size: 15px; color: #525463; display: block; margin: 6px 0 10px; line-height: 1.5; font-weight: 400; letter-spacing: 0 }
+#open-source h3 span { margin-left: 8px; font: italic 16px Georgia, serif; color: #525463; letter-spacing: 0; white-space: nowrap }
+#open-source .role { font-size: 15px; color: #525463; margin: 5px 0 12px; text-wrap: balance }
+#open-source .role i { color: #222 }
 #open-source p { margin: 6px 0 }
 #selected-publications > p { margin-top: 20px }
 .heart { color: #a74c60 }
