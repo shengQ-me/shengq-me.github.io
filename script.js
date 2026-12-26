@@ -7,17 +7,3 @@ function updateTime() {
 }
 updateTime();
 setInterval(updateTime, 10000);
-
-const question = document.querySelector('#question');
-const next = document.querySelector('button');
-const questions = [
-  question.textContent,
-  'How do AI agents fix their own mistakes?'
-];
-let index = 0;
-next.hidden = false;
-next.onclick = () => {
-  index = (index + 1) % questions.length;
-  question.textContent = questions[index];
-  next.textContent = '0' + (index + 1) + ' / 02　→';
-};
