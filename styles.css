@@ -46,7 +46,7 @@ header i { font: italic bold 1.13em Georgia,serif }
 .intro a { font-size: 15px; border-bottom: 1px solid; padding-bottom: 4px }
 .intro a:hover { text-decoration: none; color: #666 }
 figure { flex: 0 0 29%; margin: 0; background: white; padding: 10px; box-shadow: 0 4px 20px #0001,0 0 0 1px #0001; transform: rotate(3deg) }
-img { width: 100%; height: auto; display: block; filter: grayscale(1); transition: filter .4s }
+figure img { width: 100%; height: auto; display: block; filter: grayscale(1); transition: filter .4s }
 figure:hover img { filter: none }
 figcaption { margin: 10px 0 1px; text-align: center; font: 12px monospace }
 small, button { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09em; color: #595959 }
@@ -126,14 +126,21 @@ header > a { white-space: nowrap }
   nav { font-size: 13px; gap: 9px }
 }
 
-.papers h2 { margin: 12px 0; font-size: clamp(23px,4vw,29px); text-wrap: balance }
-.papers summary { cursor: pointer; color: #494949; list-style: none }
+.papers article { padding: 26px 0 26px 1.35em; position: relative }
+.papers article::before { content: '•'; position: absolute; left: 0; top: 22px; font-size: 23px }
+.papers h2 { margin: 0 0 6px; font-size: clamp(18px, 2.5vw, 21px); line-height: 1.45; letter-spacing: -.015em }
+.papers summary { cursor: pointer; list-style: none }
 .papers summary::-webkit-details-marker { display: none }
-.papers summary u { display: inline-block; font-size: 14px; text-underline-offset: 3px }
+.papers summary span, .papers details p { font-style: italic; color: #404040; line-height: 1.7 }
+.papers summary u { display: inline-block; font-size: 13px; color: #595959; text-underline-offset: 3px }
 .papers details[open] summary span { display: none }
 .papers details[open] summary u::before { content: "Hide · " }
 .papers strong { color: #191919 }
-.paper-links { display: flex; gap: 24px; margin-top: 18px; font-weight: 600; color: #48578c }
+.papers .venue { margin: 4px 0 0 }
+.paper-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px }
+.paper-links img { display: block; width: 160px; height: auto; filter: none }
+.paper-links a:hover { opacity: .85 }
+.paper-links a:last-child { border: 1px solid #ccc; border-radius: 4px; padding: 0 7px; font: 600 12px/20px Arial,sans-serif }
 @media(max-width: 410px) {
   header { width: 95% }
   nav { font-size: 13px; gap: 8px }
