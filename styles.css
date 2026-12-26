@@ -259,3 +259,31 @@ time:not(:empty)::before { content: " / "; white-space: pre }
   .selected-heading, .paper-heading { gap: 12px }
   .papers .synopsis { margin: 14px 0 }
 }
+
+/* The sky belongs only to the landing page. */
+.home { position: relative; isolation: isolate; color: #172639; background: #edf6fb }
+.sky {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(ellipse at 18% 42%, #fff9, transparent 63%),
+    linear-gradient(174deg, #acd3f0 0%, #d6ecfb 35%, #eef7fc 65%, #fffaf4 100%);
+}
+.sky::before, .sky::after {
+  content: ""; position: absolute; inset: 0;
+  background: url("cirrus.svg") left bottom / 100% 64% no-repeat;
+}
+.sky::after { transform: rotate(180deg); opacity: .58; top: -14%; bottom: 41% }
+.flock { position: absolute; left: 41%; top: 15%; width: clamp(215px, 24vw, 380px); color: #385670 }
+.home .intro p, .home .intro p span { color: #36495b }
+.home .intro h1 span { color: #6786a0 }
+.home footer { color: #526475 }
+.home .social a:is(:hover,:focus-visible) { background: #ffffffb0 }
+@media(max-width:740px) {
+  .flock { width: 36%; left: 2%; top: 13% }
+  .sky::before, .sky::after { background-size: 165% 51% }
+}
+@media(max-width:740px) and (max-height:760px) {
+  .flock { width: 28%; top: 11%; left: 1% }
+}
+@media(min-width:741px) and (max-height:570px) {
+  .flock { top: 13%; left: 30%; width: 185px }
+}
