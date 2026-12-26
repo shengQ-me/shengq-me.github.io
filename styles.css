@@ -130,16 +130,16 @@ small { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09
 .papers h2 { margin: 0 0 6px; font-size: clamp(18px, 2.5vw, 21px); line-height: 1.45; letter-spacing: -.015em }
 .papers summary { cursor: pointer; list-style: none }
 .papers summary::-webkit-details-marker { display: none }
-.papers summary span, .papers details p { font-style: italic; color: #404040; line-height: 1.7 }
-.papers summary u { display: inline-block; font-size: 13px; color: #595959; text-underline-offset: 3px }
-.papers details[open] summary span { display: none }
-.papers details[open] summary u::before { content: "Hide · " }
+.byline, .papers details p { font-style: italic; color: #404040; line-height: 1.7 }
+.papers summary u { display: block; width: fit-content; color: #5361a0; font-size: 14px; text-underline-offset: 3px }
+.papers details[open] .byline, .papers details[open] .expand, .papers details:not([open]) .collapse { display: none }
+
 .papers strong { color: #191919 }
-.papers .venue { margin: 4px 0 0 }
+.venue { margin: 4px 0 0 }
 .paper-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px }
 .paper-links img { display: block; height: auto; filter: none }
 .paper-links a:hover { opacity: .85 }
-.paper-links a:not(:first-child) { border: 1px solid #ccc; border-radius: 4px; padding: 0 7px; font: 600 12px/20px Arial,sans-serif }
+.paper-links a:not(:first-child), .resources .pdf-link { border: 1px solid #ccc; border-radius: 4px; padding: 0 7px; font: 600 12px/20px Arial,sans-serif }
 @media(max-width: 410px) {
   header { width: 95% }
   nav { font-size: 13px; gap: 8px }
@@ -160,7 +160,7 @@ small { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09
 #selected-publications p a { text-decoration: underline; text-underline-offset: 4px }
 #selected-publications h3 { font-size: clamp(17px,2.5vw,19px); line-height: 1.45; letter-spacing: -.01em; margin: 0 0 5px }
 #selected-publications li { margin: 22px 0 0 }
-#selected-publications li > a { display: inline-block; margin-top: 16px; vertical-align: top }
+
 #selected-publications li img { display: block; height: auto }
 #selected-publications img:hover { opacity: .85 }
 @media(max-width: 370px) {
@@ -176,7 +176,7 @@ time:not(:empty)::before { content: " / "; white-space: pre }
 .paper-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 28px }
 .paper-heading h1 { margin: 0 }
 .paper-heading img { display: block }
-.papers .venue { font-size: 15px; color: #626262 }
+
 .papers .synopsis { margin: 18px 0; line-height: 1.7 }
 .papers article::before { color: #5361a0 }
 .paper-links { flex-wrap: wrap }
@@ -186,7 +186,7 @@ time:not(:empty)::before { content: " / "; white-space: pre }
   .bio section { margin-top: 30px; padding-top: 24px }
   .papers article { padding: 20px 0 }
   .papers article::before { display: none }
-  .intro p { margin-inline: auto; max-width: 290px }
+  .intro p { margin-inline: auto; max-width: 340px }
   .entry h3 span { white-space: nowrap }
 }
 @media(prefers-reduced-motion: reduce) { figure img { transition: none } }
@@ -203,14 +203,35 @@ time:not(:empty)::before { content: " / "; white-space: pre }
   color: #252632; border: 1px solid #d5d6db; background: #fff;
 }
 #open-source h3 { font-size: 20px; margin: 0 }
-#open-source h3 span { font-size: 15px; color: #525463; margin-left: 9px; font-weight: 400; letter-spacing: 0 }
+#open-source h3 span { font-size: 15px; color: #525463; display: block; margin: 6px 0 10px; line-height: 1.5; font-weight: 400; letter-spacing: 0 }
 #open-source p { margin: 6px 0 }
 #selected-publications > p { margin-top: 20px }
 .heart { color: #a74c60 }
 @media(max-width: 620px) {
-  #open-source h3 span { display: block; margin: 6px 0; line-height: 1.45 }
+
   .bio h2 { font-size: clamp(20px, 5.8vw, 23px) }
   .bio h2 a { gap: 9px; text-wrap: balance }
   .bio h2 svg { width: 26px; height: 26px }
   .resources, .paper-links { gap: 8px }
+}
+
+.intro p { line-height: 1.55 }
+.intro p span { color: #343434 }
+.bio .entry a, .bio > p a { text-decoration-color: #b0b6d0 }
+.bio .entry a:hover, .bio > p a:hover { text-decoration-color: currentColor }
+.venue { margin: 5px 0 0; font-size: 15px; color: #626262 }
+.bio .pdf-link { font-weight: 600 }
+#selected-publications .resources, .paper-links { gap: 10px }
+#selected-publications h3, .papers h2 { text-wrap: pretty }
+
+#shengq p + p { margin-top: 14px }
+.papers summary u { padding: 3px 0 }
+.papers details[open] p { margin-top: 4px }
+@media (max-width: 440px) {
+  #selected-publications ul { padding-left: 0; list-style: none }
+  #selected-publications li { padding-left: 0 }
+  #selected-publications .resources, .paper-links { gap: 6px }
+  .resources .repo, .paper-links .repo, .paper-links a:not(:first-child), .resources .pdf-link { padding-inline: 4px; gap: 4px }
+  .paper-links img[src="arxiv.svg"], .resources img[src="arxiv.svg"] { width: 133px; height: 18px }
+  .intro p { font-size: 15px }
 }
