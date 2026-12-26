@@ -27,14 +27,11 @@ h1 { font-size: 38px; margin: 0 0 25px }
 p { color: #494949; margin: 8px 0 }
 footer { text-align: center; font-size: 13px; color: #686868; padding: 22px 0 }
 h2 { margin-top: 48px }
-article, .timeline-item { padding: 26px 0; border-top: 1px solid #ddd }
+article { padding: 26px 0; border-top: 1px solid #ddd }
 h3 { font-size: 23px; margin: 0 0 12px }
-.timeline-date, .timeline-label { font-size: 12px; color: #666; letter-spacing: .05em; margin-bottom: 6px }
-.timeline-label { display: none }
 @media(max-width: 540px) {
   nav { font-size: 14px }
   header > a { font-size: 20px }
-.profile h1 { font-size: 32px }
 }
 
 header > a { font-size: 27px; letter-spacing: -1.5px }
@@ -68,4 +65,36 @@ article:target h3 { text-decoration: underline; text-underline-offset: 5px }
   .intro p { font-size: 16px }
   .questions { margin-top: 40px; min-height: 148px }
   small, button { font-size: 11px }
+}
+
+.bio { --ink: #5361a0; margin-bottom: 44px }
+.bio h1 { font-size: clamp(44px, 6vw, 58px); letter-spacing: -.05em; margin-bottom: 30px }
+.bio em { position: relative; font: italic 1.08em Georgia,serif }
+.bio svg { width: 30px; height: 30px; color: var(--ink); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.bio em svg { position: absolute; width: 114%; height: auto; left: -4%; bottom: -4px; stroke-width: 3 }
+.bio .lead { font-size: clamp(19px, 2vw, 22px); line-height: 1.55; margin-bottom: 16px; color: #303030 }
+.bio strong { color: #191919 }
+.bio section { margin-top: 36px; padding-top: 28px; border-top: 1px solid #ddd; scroll-margin-top: 16px }
+.bio h2 { margin: 0 0 20px; font-size: 27px }
+.bio h2 a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none }
+.bio h2 a::after { content: '#'; font-size: 18px; color: var(--ink); opacity: 0 }
+.bio h2 a:is(:hover,:focus-visible)::after, .bio section:target h2 a::after { opacity: 1 }
+.bio ul { padding-left: 23px; margin: 0 }
+.bio li { padding-left: 5px; color: #494949; margin: 11px 0 }
+.bio li::marker { color: var(--ink) }
+.bio li a { font-weight: 650; color: #222 }
+.bio li a:hover, .bio .more { color: var(--ink) }
+.entry { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: baseline }
+.entry + .entry { margin-top: 24px }
+.entry h3 { font-size: 20px; margin: 0; letter-spacing: -.02em }
+.entry h3 span { font-size: 17px; font-weight: 500; border-left: 1px solid #bbb; margin-left: 6px; padding-left: 10px }
+.entry > span { font-size: 14px; color: #646464; font-variant-numeric: tabular-nums }
+.entry p { grid-column: 1/-1; margin: 0 }
+.bio .more { display: inline-block; margin-top: 36px; font-weight: 600 }
+@media(max-width: 620px) {
+  .bio { margin-top: 28px; font-size: 16px }
+  .bio h2 { font-size: 23px }
+  .entry { grid-template-columns: 1fr }
+  .entry h3 { font-size: 18px }
+  .entry h3 span { font-size: 15px }
 }
