@@ -154,3 +154,18 @@ header > a { white-space: nowrap }
 .cv-line span { padding: 0 8px; background: #4c5057 }
 .cv-line span + span { background: #226eac }
 .cv-line a:hover { text-decoration: none; filter: brightness(1.15) }
+
+.selected-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px }
+.selected-heading h2 { margin: 0 }
+.selected-heading h2 a { gap: 8px; position: relative }
+.selected-heading h2 a::after { display: none }
+.selected-heading img { display: block; width: auto }
+#selected-publications p a { text-decoration: underline; text-underline-offset: 4px }
+#selected-publications h3 { font-size: clamp(17px,2.5vw,19px); line-height: 1.45; letter-spacing: -.01em; margin: 0 0 5px }
+#selected-publications li { margin: 22px 0 0 }
+#selected-publications li > a { display: inline-block; margin-top: 16px; vertical-align: top }
+#selected-publications li img { display: block; height: auto }
+#selected-publications img:hover { opacity: .85 }
+@media(max-width: 370px) {
+  .selected-heading h2 { font-size: 21px }
+}
