@@ -157,7 +157,7 @@ header > a { white-space: nowrap }
 
 .selected-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px }
 .selected-heading h2 { margin: 0 }
-.selected-heading h2 a { gap: 8px; position: relative }
+
 .selected-heading h2 a::after { display: none }
 .selected-heading img { display: block; width: auto }
 #selected-publications p a { text-decoration: underline; text-underline-offset: 4px }
