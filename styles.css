@@ -148,3 +148,9 @@ header > a { white-space: nowrap }
   nav { font-size: 13px; gap: 8px }
   header > a { font-size: 19px }
 }
+
+.cv-line { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 22px }
+.cv-line a { display: inline-flex; border-radius: 4px; overflow: hidden; color: white; font: 600 12px/23px Arial,sans-serif }
+.cv-line span { padding: 0 8px; background: #4c5057 }
+.cv-line span + span { background: #226eac }
+.cv-line a:hover { text-decoration: none; filter: brightness(1.15) }
