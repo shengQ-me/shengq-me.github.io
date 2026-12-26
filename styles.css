@@ -135,7 +135,6 @@ small { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09
 .papers details[open] .byline, .papers details[open] .expand, .papers details:not([open]) .collapse { display: none }
 
 .papers strong { color: #191919 }
-.venue { margin: 4px 0 0 }
 .paper-links { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px }
 .paper-links img { display: block; height: auto; filter: none }
 .paper-links a:hover { opacity: .85 }
@@ -147,7 +146,7 @@ small { font: 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .09
 }
 
 .cv-line { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 22px }
-.cv-line a { display: inline-flex; border-radius: 4px; overflow: hidden; color: white; font: 600 12px/23px Arial,sans-serif }
+.cv-line a { display: inline-flex; border-radius: 4px; overflow: hidden; color: white; font: 600 13px/26px Arial,sans-serif }
 .cv-line span { padding: 0 8px; background: #4c5057 }
 .cv-line span + span { background: #226eac }
 .cv-line a:hover { text-decoration: none; filter: brightness(1.15) }
@@ -179,7 +178,6 @@ time:not(:empty)::before { content: " / "; white-space: pre }
 
 .papers .synopsis { margin: 18px 0; line-height: 1.7 }
 .papers article::before { color: #5361a0 }
-.paper-links { flex-wrap: wrap }
 #selected-publications > p { font-size: 15px; color: var(--ink) }
 @media(max-width: 620px) {
   .bio h2 a::after { display: none }
@@ -206,6 +204,12 @@ time:not(:empty)::before { content: " / "; white-space: pre }
 #open-source h3 span { margin-left: 8px; font: italic 16px Georgia, serif; color: #525463; letter-spacing: 0; white-space: nowrap }
 #open-source .role { font-size: 15px; color: #525463; margin: 5px 0 12px; text-wrap: balance }
 #open-source .role i { color: #222 }
+#open-source .role span::before { content: "·"; padding: 0 6px 0 3px }
+#open-source abbr { text-decoration: none }
+@media (max-width: 480px) {
+  #open-source .role span { display: block }
+  #open-source .role span::before { content: none }
+}
 #open-source p { margin: 6px 0 }
 #selected-publications > p { margin-top: 20px }
 .heart { color: #a74c60 }
@@ -227,7 +231,7 @@ time:not(:empty)::before { content: " / "; white-space: pre }
 #selected-publications h3, .papers h2 { text-wrap: pretty }
 
 #shengq p + p { margin-top: 14px }
-.papers summary u { padding: 3px 0 }
+.papers summary u { padding: 5px 0 }
 .papers details[open] p { margin-top: 4px }
 @media (max-width: 440px) {
   #selected-publications ul { padding-left: 0; list-style: none }
@@ -240,4 +244,18 @@ time:not(:empty)::before { content: " / "; white-space: pre }
 
 @media (max-width: 350px) {
   .intro p { font-size: 14px; letter-spacing: -.015em }
+}
+
+.author, .papers details strong, .entry a, .bio > p a { white-space: nowrap }
+#selected-publications .venue, .papers .venue { font-variant-numeric: tabular-nums }
+.resources a, .paper-links a, .cv-line a, .selected-heading > a, .paper-heading > a { position: relative }
+.resources a::after, .paper-links a::after, .selected-heading > a::after, .paper-heading > a::after {
+  content: ""; position: absolute; inset: -7px 0;
+}
+@media (max-width: 620px) {
+  .bio .entry > span { order: -1 }
+  .entry { gap: 3px }
+  .entry + .entry { margin-top: 22px }
+  .selected-heading, .paper-heading { gap: 12px }
+  .papers .synopsis { margin: 14px 0 }
 }
