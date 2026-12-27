@@ -272,7 +272,8 @@ time:not(:empty)::before { content: " / "; white-space: pre }
   46%, 60% { transform: rotate(-34deg) }
 }
 .home .intro p, .home .intro p span { color: #30425a }
-.home .intro h1 span { color: #6381a4 }
+.home .intro h1 em { letter-spacing: -.045em; font-weight: 400 }
+.home .intro h1 span { color: #b54961; margin-left: .035em }
 .home .social { justify-content: flex-start; margin-left: -10px }
 .home .social a:is(:hover,:focus-visible) { background: #ffffffb0 }
 .home footer { display: flex; align-items: center; gap: 10px; width: min(1024px, 88%); margin: 0 auto; color: #213651; font: 13px monospace }
