@@ -7,12 +7,25 @@
 <meta name="description" content="Guosheng Gao, AI undergraduate at Shanghai Jiao Tong University. Research interests include test-time adaptation, long-context reasoning and real-world AI systems.">
 <link rel="preload" as="image" href="silhouette.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body class="home">
 <div class="sky" aria-hidden="true">
   <div class="clouds far"></div>
   <div class="clouds near"></div>
+  <svg width="0" height="0" style="position:absolute" focusable="false">
+    <defs>
+      <filter id="skylight" color-interpolation-filters="sRGB" x="-5%" y="-8%" width="110%" height="116%">
+        <feColorMatrix values=".56 .2 .14 0 .055  .12 .62 .20 0 .105  .09 .46 .38 0 .155  0 0 0 1 0" result="shade"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="soft"/>
+        <feOffset in="soft" dx="2" dy="3" result="inset"/>
+        <feComposite in="SourceAlpha" in2="inset" operator="out" result="edge"/>
+        <feFlood flood-color="#cef0ff" flood-opacity=".48" result="light"/>
+        <feComposite in="light" in2="edge" operator="in" result="rim"/>
+        <feComposite in="rim" in2="shade" operator="atop"/>
+      </filter>
+    </defs>
+  </svg>
   <img class="watcher" src="silhouette.png" width="1652" height="952" alt="">
   <svg class="flock" viewBox="0 0 340 130" fill="currentColor">
     <g transform="translate(52 90) rotate(-16) scale(0.52)" style="--delay:-3s; --period:5.54s">

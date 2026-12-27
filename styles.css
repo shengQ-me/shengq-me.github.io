@@ -317,8 +317,8 @@ time:not(:empty)::before { content: " / "; white-space: pre }
     linear-gradient(160deg,#c1dff9 3%,#92ccfa 48%,#c5eafa 82%,#fff5e7);
 }
 .watcher {
-  position: absolute; bottom: -2px; left: 74%; transform: translateX(-50%);
-  width: min(44vw, 69svh, 800px); height: auto;
+  position: absolute; bottom: -2px; left: var(--subject-x); transform: translateX(-50%);
+  width: var(--span); height: auto;
 }
 .clouds {
   position: absolute; left: 0; width: calc(2 * var(--tile));
@@ -336,12 +336,29 @@ time:not(:empty)::before { content: " / "; white-space: pre }
 @keyframes drift { from { transform: translateX(-50%) } to { transform: translateX(0) } }
 @media(max-width:740px), (max-aspect-ratio: 1/1) {
   .sky { background: linear-gradient(168deg,#eaf6ff 5%,#d9edff 32%,#8dcafa 72%,#eefaff) }
-  .watcher { left: 50%; width: min(96vw, 54svh) }
+
   .near { height: 42%; bottom: -3%; animation-delay: -48s }
   .far { height: 31%; top: 0; opacity: .34 }
   .flock { top: 52% }
 }
 @media(max-width:740px) and (max-height:700px) {
-  .watcher { width: min(96vw, 49svh) }
+
   .flock { top: 55% }
+}
+
+/* Share the backlight between sky and figure. */
+.sky { --subject-x: 74%; --span: min(44vw, 69svh, 800px) }
+.watcher { filter: url("#skylight") }
+.sky::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse calc(var(--span) * .66) calc(var(--span) * .5)
+    at calc(var(--subject-x) - var(--span) * .13) calc(100% - var(--span) * .61),
+    #fffbed70, #e8f6ff24 43%, transparent 85%);
+  mix-blend-mode: screen;
+}
+@media(max-width:740px), (max-aspect-ratio:1/1) {
+  .sky { --subject-x: 50%; --span: min(96vw,54svh) }
+}
+@media(max-width:740px) and (max-height:700px) {
+  .sky { --span: min(96vw,49svh) }
 }
