@@ -349,7 +349,7 @@ time:not(:empty)::before { content: " / "; white-space: pre }
 /* Share the backlight between sky and figure. */
 .sky { --subject-x: 74%; --span: min(44vw, 69svh, 800px) }
 .watcher { filter: url("#skylight") }
-.sky::after {
+.sky-glow {
   content: ""; position: absolute; inset: 0;
   background: radial-gradient(ellipse calc(var(--span) * .66) calc(var(--span) * .5)
     at calc(var(--subject-x) - var(--span) * .13) calc(100% - var(--span) * .61),
