@@ -366,9 +366,9 @@ time:not(:empty)::before { content: " / "; white-space: pre }
   .sky { --span: min(96vw,49svh) }
 }
 @media (max-width: 740px) {
-  .clouds { background-image: url("cumulus1080.webp") }
+  .clouds { background-image: url("cloud-mobile.webp") }
 }
 @media (prefers-reduced-motion: no-preference) {
   .watcher, .clouds { transition: opacity .32s ease-out }
 }
-.loading-sky .watcher, .loading-sky .clouds { opacity: 0 }
+.loading-figure .watcher, .loading-clouds .clouds { opacity: 0 }

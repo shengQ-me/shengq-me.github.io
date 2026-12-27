@@ -5,16 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>shengQ · Guosheng Gao</title>
 <meta name="description" content="Guosheng Gao, AI undergraduate at Shanghai Jiao Tong University. Research interests include test-time adaptation, long-context reasoning and real-world AI systems.">
-<link rel="preload" as="image" href="cumulus1080.webp" media="(max-width: 740px)">
+<link rel="preload" as="image" href="cloud-mobile.webp" media="(max-width: 740px)">
 <link rel="preload" as="image" href="cumulus1920.webp" media="(min-width: 741px)">
-<script>
-  if (HTMLImageElement.prototype.decode && Promise.allSettled) {
-    document.documentElement.classList.add("loading-sky");
-    setTimeout(() => document.documentElement.classList.remove("loading-sky"), 8000);
-  }
-</script>
+<link rel="preload" as="image" href="ascent-mobile.webp" media="(max-width: 740px)" fetchpriority="high">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body class="home">
 <div class="sky" aria-hidden="true">
@@ -34,7 +29,27 @@
     </defs>
   </svg>
   <div class="sky-glow"></div>
-  <picture><source media="(max-width: 740px)" srcset="ascent800.webp"><img class="watcher" fetchpriority="high" src="ascent1400.webp" width="1400" height="811" alt=""></picture>
+  <picture><source media="(max-width: 740px)" srcset="ascent-mobile.webp"><img class="watcher" fetchpriority="high" src="ascent1400.webp" width="1400" height="811" alt=""></picture>
+  <script>
+    // Reveal each layer independently of the clock and animation controls.
+    (() => {
+      const sky = document.querySelector('.sky');
+      function revealWhenReady(image, pending) {
+        if (image.complete) return;
+        sky.classList.add(pending);
+        const reveal = () => sky.classList.remove(pending);
+        image.addEventListener('error', reveal, { once: true });
+        image.addEventListener('load', () => {
+          if (image.decode) image.decode().then(reveal, reveal);
+          else reveal();
+        }, { once: true });
+      }
+      const clouds = new Image();
+      clouds.src = matchMedia('(max-width: 740px)').matches ? 'cloud-mobile.webp' : 'cumulus1920.webp';
+      revealWhenReady(clouds, 'loading-clouds');
+      revealWhenReady(sky.querySelector('.watcher'), 'loading-figure');
+    })();
+  </script>
   <svg class="flock" viewBox="0 0 340 130" fill="currentColor">
     <g transform="translate(52 90) rotate(-16) scale(0.52)" style="--delay:-3s; --period:5.54s">
       <g class="bird"><path class="wing" d="M0 0 Q-9-12-24-11 Q-13-9-2 3 L0 4Z"/>
@@ -78,7 +93,7 @@
   </div>
 </div>
 </main>
-<script defer src="script.js?v=12"></script>
+<script defer src="script.js?v=13"></script>
 <footer><span>Shanghai<time></time></span>
 <button class="motion" type="button" aria-label="Pause sky animation" title="Pause sky animation" hidden>
 <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zm5 0h3v12H9z"/></svg>
