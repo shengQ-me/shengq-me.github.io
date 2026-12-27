@@ -366,9 +366,30 @@ time:not(:empty)::before { content: " / "; white-space: pre }
   .sky { --span: min(96vw,49svh) }
 }
 @media (max-width: 740px) {
-  .clouds { background-image: url("cloud-mobile.webp") }
+  .clouds { background-image: url("breeze600.webp") }
 }
 @media (prefers-reduced-motion: no-preference) {
   .watcher, .clouds { transition: opacity .32s ease-out }
 }
 .loading-figure .watcher, .loading-clouds .clouds { opacity: 0 }
+
+/* The wind catches loose strands first, then the jacket lining. */
+.watcher img { display: block; width: 100%; height: auto; position: relative }
+.wind { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+.locks path, .hem-left, .hem-right {
+  transform-box: fill-box;
+  animation: gust 3.6s ease-in-out infinite;
+  transform-origin: right bottom;
+  --lift: 6deg;
+}
+.locks path + path { transform-origin: left bottom; animation-delay: -3.3s; --lift: -8deg }
+.hem-left { transform-origin: right center; animation-delay: -.8s; animation-duration: 5s; --lift: 4deg }
+.hem-right { transform-origin: left center; animation-delay: -.35s; animation-duration: 5s; --lift: -5deg }
+@keyframes gust {
+  0%, 100% { transform: rotate(0) }
+  26% { transform: rotate(var(--lift)) }
+  48% { transform: rotate(calc(var(--lift) * -.55)) }
+  67% { transform: rotate(calc(var(--lift) * .5)) }
+  82% { transform: rotate(calc(var(--lift) * -.3)) }
+}
+.sky:not(.wind-ready) .wind { visibility: hidden }

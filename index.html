@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>shengQ · Guosheng Gao</title>
 <meta name="description" content="Guosheng Gao, AI undergraduate at Shanghai Jiao Tong University. Research interests include test-time adaptation, long-context reasoning and real-world AI systems.">
-<link rel="preload" as="image" href="cloud-mobile.webp" media="(max-width: 740px)">
+<link rel="preload" as="image" href="breeze600.webp" fetchpriority="low" media="(max-width: 740px)">
 <link rel="preload" as="image" href="cumulus1920.webp" media="(min-width: 741px)">
 <link rel="preload" as="image" href="ascent-mobile.webp" media="(max-width: 740px)" fetchpriority="high">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body class="home">
 <div class="sky" aria-hidden="true">
@@ -29,7 +29,24 @@
     </defs>
   </svg>
   <div class="sky-glow"></div>
-  <picture><source media="(max-width: 740px)" srcset="ascent-mobile.webp"><img class="watcher" fetchpriority="high" src="ascent1400.webp" width="1400" height="811" alt=""></picture>
+  <div class="watcher">
+    <svg class="wind" viewBox="0 0 760 440" fill="#17182d">
+      <defs>
+        <linearGradient id="lining" x2="0" y2="1">
+          <stop stop-color="#343753"/><stop offset=".55" stop-color="#121327"/><stop offset="1" stop-color="#292b48"/>
+        </linearGradient>
+      </defs>
+      <g class="locks">
+        <path d="M382 38 Q362 8 318 23 Q351 5 380 27 M389 35 Q386 4 357 -5 Q390 -2 396 32 M353 48 C322 41 314 66 283 57 C307 72 324 52 351 58"/>
+        <path d="M399 39 Q426 12 451 43 Q424 21 409 47 M421 53 Q454 69 463 45 Q457 73 428 64 M430 69 Q448 95 466 84 Q450 103 426 80"/>
+      </g>
+      <g fill="url(#lining)">
+        <path class="hem-left" d="M238 343 Q102 268 41 389 C117 332 179 406 245 423Z"/>
+        <path class="hem-right" d="M493 311 C553 271 659 284 691 370 C616 302 540 390 480 416Z"/>
+      </g>
+    </svg>
+    <picture><source media="(max-width: 740px)" srcset="ascent-mobile.webp"><img fetchpriority="high" src="ascent1400.webp" width="1400" height="811" alt=""></picture>
+  </div>
   <script>
     // Reveal each layer independently of the clock and animation controls.
     (() => {
@@ -45,9 +62,13 @@
         }, { once: true });
       }
       const clouds = new Image();
-      clouds.src = matchMedia('(max-width: 740px)').matches ? 'cloud-mobile.webp' : 'cumulus1920.webp';
+      clouds.src = matchMedia('(max-width: 740px)').matches ? 'breeze600.webp' : 'cumulus1920.webp';
       revealWhenReady(clouds, 'loading-clouds');
-      revealWhenReady(sky.querySelector('.watcher'), 'loading-figure');
+      const figure = sky.querySelector('.watcher img');
+      revealWhenReady(figure, 'loading-figure');
+      const showWind = () => sky.classList.add('wind-ready');
+      if (figure.complete && figure.naturalWidth) showWind();
+      else figure.addEventListener('load', showWind, { once: true });
     })();
   </script>
   <svg class="flock" viewBox="0 0 340 130" fill="currentColor">
