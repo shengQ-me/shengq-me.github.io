@@ -322,7 +322,7 @@ time:not(:empty)::before { content: " / "; white-space: pre }
 }
 .clouds {
   position: absolute; left: 0; width: calc(2 * var(--tile));
-  background: url("cumulus.png") repeat-x 0 50% / var(--tile) 100%;
+  background: url("cumulus1920.webp") repeat-x 0 50% / var(--tile) 100%;
   animation: drift var(--period) linear infinite;
 }
 .far {
@@ -362,3 +362,10 @@ time:not(:empty)::before { content: " / "; white-space: pre }
 @media(max-width:740px) and (max-height:700px) {
   .sky { --span: min(96vw,49svh) }
 }
+@media (max-width: 740px) {
+  .clouds { background-image: url("cumulus1080.webp") }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .watcher, .clouds { transition: opacity .32s ease-out }
+}
+.loading-sky .watcher, .loading-sky .clouds { opacity: 0 }

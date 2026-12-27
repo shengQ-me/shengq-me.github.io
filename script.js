@@ -21,3 +21,8 @@ control.hidden = false;
 setMotion(reduced.matches);
 reduced.addEventListener('change', () => setMotion(reduced.matches));
 control.onclick = () => setMotion(document.body.classList.contains('playing'));
+
+const cloudImage = new Image();
+cloudImage.src = matchMedia('(max-width: 740px)').matches ? 'cumulus1080.webp' : 'cumulus1920.webp';
+Promise.allSettled([document.querySelector('.watcher').decode(), cloudImage.decode()])
+  .then(() => document.documentElement.classList.remove('loading-sky'));
