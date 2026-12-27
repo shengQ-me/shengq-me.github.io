@@ -318,7 +318,9 @@ time:not(:empty)::before { content: " / "; white-space: pre }
     linear-gradient(160deg,#c1dff9 3%,#92ccfa 48%,#c5eafa 82%,#fff5e7);
 }
 .watcher {
-  position: absolute; bottom: -2px; left: var(--subject-x); transform: translateX(-50%);
+  position: absolute; bottom: -2px; left: var(--subject-x);
+  transform-origin: center top;
+  transform: translateX(-50%) perspective(calc(var(--span) * 1.8)) rotateX(-16deg) scaleY(1.16);
   width: var(--span); height: auto;
 }
 .clouds {
@@ -354,7 +356,7 @@ time:not(:empty)::before { content: " / "; white-space: pre }
   content: ""; position: absolute; inset: 0;
   background: radial-gradient(ellipse calc(var(--span) * .66) calc(var(--span) * .5)
     at calc(var(--subject-x) - var(--span) * .13) calc(100% - var(--span) * .61),
-    #fffbed70, #e8f6ff24 43%, transparent 85%);
+    #fffbed56, #e8f6ff20 43%, transparent 85%);
   mix-blend-mode: screen;
 }
 @media(max-width:740px), (max-aspect-ratio:1/1) {
