@@ -29,11 +29,13 @@
 .profile-panel { position: sticky; top: 36px; padding-top: 6px }
 .avatar {
   display: block;
+  width: 180px; aspect-ratio: 1; overflow: hidden;
   box-sizing: content-box;
   border: 5px solid #ffffffdb;
   border-radius: 50%;
   box-shadow: 0 0 0 1px #afccdf, 0 8px 26px #29658e13;
 }
+.avatar img { display: block; width: 100%; height: 100%; transform: scale(1.17); transform-origin: center bottom }
 .identity strong { display: block; margin: 18px 0 6px; font-size: 25px; line-height: 1.25; letter-spacing: -.045em }
 .identity p { font-size: 16px; line-height: 1.45; color: #3e5167; max-width: 180px }
 .location, .profile-links a { display: flex; align-items: center; gap: 10px }
