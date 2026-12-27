@@ -12,7 +12,7 @@
   background:
     radial-gradient(ellipse at 65% 46%, #ffffffdb, transparent 74%),
     linear-gradient(#ffffff2e, #ffffffab),
-    url("cumulus1080.webp") center bottom / max(110%, 950px) auto no-repeat,
+    var(--about-clouds, url("cumulus1080.webp")) center bottom / max(110%, 950px) auto no-repeat,
     linear-gradient(150deg, #cce7ff, #eff9ff 57%, #cbe6fa);
 }
 .about-page header, .about-layout { width: min(1060px, 90%) }
@@ -44,6 +44,7 @@
 .profile-links a { width: fit-content; min-height: 38px; font-size: 15px; color: #2e4158 }
 .profile-links a:hover { color: #435798 }
 .profile-links img { opacity: .72 }
+@media(max-width: 740px) { .about-page { --about-clouds: url("breeze600.webp") } }
 @media(max-height: 690px) { .profile-panel { position: static } }
 @media(max-width: 900px) {
   .about-layout { display: block; max-width: 720px; margin-top: 26px }
